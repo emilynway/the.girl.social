@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import EventsCalendar from "@/components/EventsCalendar";
 import MaybeLink, { JustShowUpCue, SignUpCue } from "@/components/MaybeLink";
@@ -29,6 +30,87 @@ function countdown(date: string, today: string) {
   if (days === 1) return "Tomorrow";
   if (days > 1 && days < 14) return `In ${days} days`;
   return null;
+}
+
+
+const weekdayShort = new Intl.DateTimeFormat("en-GB", { weekday: "short", timeZone: "UTC" });
+const monthShort = new Intl.DateTimeFormat("en-GB", { month: "short", timeZone: "UTC" });
+
+/** Ticket-style date stub that overlaps the bottom of the cover. */
+function TicketDate({ date }: { date: string }) {
+  const d = new Date(toUtc(date));
+  return (
+    <div
+      aria-hidden
+      className="absolute -top-10 right-5 w-16 overflow-hidden rounded-xl border border-border bg-background text-center shadow-md sm:right-6"
+    >
+      <span className="block bg-accent py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-background">
+        {monthShort.format(d)}
+      </span>
+      <span className="block pt-1 font-serif text-3xl leading-none">{d.getUTCDate()}</span>
+      <span className="block pb-1.5 pt-0.5 text-[10px] uppercase tracking-[0.14em] text-muted">
+        {weekdayShort.format(d)}
+      </span>
+    </div>
+  );
+}
+
+/** Photo banner, or a soft coloured banner when the event has no photo yet. */
+function EventCover({ event }: { event: EventItem }) {
+  const walk = isWalk(event);
+  return (
+    <div className="relative aspect-[16/8] overflow-hidden">
+      {event.image ? (
+        <Image
+          src={event.image}
+          alt=""
+          fill
+          sizes="(min-width: 1024px) 460px, 100vw"
+          className="object-cover transition duration-500 group-hover:scale-[1.03]"
+        />
+      ) : (
+        <div
+          className={`flex h-full w-full items-center justify-center bg-gradient-to-br ${
+            walk ? "from-walk via-walk/70 to-background" : "from-soft via-soft/70 to-background"
+          }`}
+        >
+          <span className="text-5xl transition duration-500 group-hover:scale-110" aria-hidden>
+            {walk ? "🌿" : "✨"}
+          </span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+const avatarTones = ["bg-soft", "bg-walk"];
+
+/** "Hosted by …" with a small round avatar (photo if we have one, otherwise an initial). */
+function HostLine({ host }: { host: { name: string; photo?: string } }) {
+  const tone = avatarTones[host.name.length % avatarTones.length];
+  return (
+    <div className="mt-3 flex items-center gap-2">
+      {host.photo ? (
+        <Image
+          src={host.photo}
+          alt=""
+          width={28}
+          height={28}
+          className="h-7 w-7 rounded-full object-cover ring-2 ring-background"
+        />
+      ) : (
+        <span
+          aria-hidden
+          className={`flex h-7 w-7 items-center justify-center rounded-full font-serif text-sm ring-2 ring-background ${tone}`}
+        >
+          {host.name.charAt(0)}
+        </span>
+      )}
+      <span className="text-sm">
+        Hosted by <span className="font-medium">{host.name}</span>
+      </span>
+    </div>
+  );
 }
 
 /**
@@ -117,59 +199,66 @@ export default function EventsExplorer({
                       onMouseLeave={() => activate(null, "list")}
                       onFocus={() => activate(e.slug, "list")}
                       onBlur={() => activate(null, "list")}
-                      className={`group block rounded-xl border border-l-4 p-5 transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:p-6 ${
-                        isWalk(e) ? "border-l-walk" : "border-l-soft"
-                      } ${
+                      className={`group block overflow-hidden rounded-2xl border bg-background transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                         isActive
-                          ? `border-foreground/30 shadow-md lg:-translate-y-0.5 ${isWalk(e) ? "bg-walk/30" : "bg-soft/30"}`
-                          : "border-border bg-background"
+                          ? "border-foreground/30 shadow-lg lg:-translate-y-0.5"
+                          : "border-border hover:shadow-md"
                       }`}
                     >
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span
-                          className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium ${
-                            isWalk(e) ? "bg-walk" : "bg-soft"
-                          }`}
-                        >
-                          {isWalk(e) ? "Walk" : "Event"}
-                        </span>
-                        {i === 0 && (
-                          <span className="inline-block rounded-full bg-foreground px-2.5 py-0.5 text-xs font-medium text-background">
-                            Next up
+                      <EventCover event={e} />
+
+                      <div className="relative p-5 sm:p-6">
+                        <TicketDate date={e.date} />
+
+                        <div className="flex flex-wrap items-center gap-2 pr-20">
+                          <span
+                            className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                              isWalk(e) ? "bg-walk" : "bg-soft"
+                            }`}
+                          >
+                            {isWalk(e) ? "Walk" : "Event"}
                           </span>
-                        )}
-                        {soon && (
-                          <span className="ml-auto text-xs font-medium text-accent">
-                            {soon}
+                          {i === 0 && (
+                            <span className="inline-block rounded-full bg-foreground px-2.5 py-0.5 text-xs font-medium text-background">
+                              Next up
+                            </span>
+                          )}
+                          {soon && (
+                            <span className="text-xs font-medium text-accent">{soon}</span>
+                          )}
+                        </div>
+
+                        <p className="mt-3 pr-20 font-serif text-xl leading-snug tracking-[-0.01em]">
+                          {e.title}
+                        </p>
+                        <p className="mt-1 text-sm text-accent">
+                          <span className="sr-only">{formatDate(e.date)}, </span>
+                          {e.start}
+                          {e.end ? `–${e.end}` : ""}
+                        </p>
+
+                        {e.host && <HostLine host={e.host} />}
+
+                        <p className="mt-3 text-sm text-muted">{e.blurb}</p>
+                        <p className="mt-4 text-xs text-muted">
+                          {e.price ? `${e.where} · ${e.price}` : e.where}
+                        </p>
+                        {e.href ? (
+                          <span className="mt-4 inline-flex items-center gap-1 text-sm text-accent">
+                            <SignUpCue />
+                            <span
+                              aria-hidden
+                              className="transition-transform duration-200 group-hover:translate-x-0.5"
+                            >
+                              →
+                            </span>
                           </span>
+                        ) : (
+                          isWalk(e) && (
+                            <JustShowUpCue className="mt-4 inline-block text-sm text-accent" />
+                          )
                         )}
                       </div>
-                      <p className="mt-3 text-sm text-accent">
-                        {formatDate(e.date)} · {e.start}
-                        {e.end ? `–${e.end}` : ""}
-                      </p>
-                      <p className="mt-2 font-serif text-xl tracking-[-0.01em]">
-                        {e.title}
-                      </p>
-                      <p className="mt-2 text-sm text-muted">{e.blurb}</p>
-                      <p className="mt-4 text-xs text-muted">
-                        {e.price ? `${e.where} · ${e.price}` : e.where}
-                      </p>
-                      {e.href ? (
-                        <span className="mt-4 inline-flex items-center gap-1 text-sm text-accent">
-                          <SignUpCue />
-                          <span
-                            aria-hidden
-                            className="transition-transform duration-200 group-hover:translate-x-0.5"
-                          >
-                            →
-                          </span>
-                        </span>
-                      ) : (
-                        isWalk(e) && (
-                          <JustShowUpCue className="mt-4 inline-block text-sm text-accent" />
-                        )
-                      )}
                     </MaybeLink>
                   </li>
                 );
