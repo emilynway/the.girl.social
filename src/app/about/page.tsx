@@ -80,7 +80,7 @@ export default function AboutPage() {
         </p>
       </div>
       <p className="mt-8 max-w-2xl font-serif text-xl italic text-accent">
-        See you there. Emily 💘
+        See you there. Emily ❣️
       </p>
 
       <figure className="mt-12 max-w-3xl">
