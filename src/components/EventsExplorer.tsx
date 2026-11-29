@@ -108,8 +108,8 @@ function HostLine({ host }: { host: { name: string; role?: string; photo?: strin
       )}
       <span className="min-w-0 leading-tight">
         <span className="block text-sm">
-          <span className="font-medium">{host.name}</span> will welcome you{" "}
-          <span aria-hidden>👋</span>
+          <span className="font-medium">{host.name}</span> can&apos;t wait to welcome you{" "}
+          <span aria-hidden>💕</span>
         </span>
         {host.role && <span className="block truncate text-xs text-muted">{host.role}</span>}
       </span>
