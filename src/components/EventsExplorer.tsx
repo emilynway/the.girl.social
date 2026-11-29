@@ -42,12 +42,12 @@ function TicketDate({ date }: { date: string }) {
   return (
     <div
       aria-hidden
-      className="absolute -top-10 right-5 w-16 overflow-hidden rounded-xl border border-border bg-background text-center shadow-md sm:right-6"
+      className="absolute -top-9 right-5 w-14 overflow-hidden rounded-xl border border-border bg-background text-center shadow-md"
     >
       <span className="block bg-accent py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-background">
         {monthShort.format(d)}
       </span>
-      <span className="block pt-1 font-serif text-3xl leading-none">{d.getUTCDate()}</span>
+      <span className="block pt-1 font-serif text-2xl leading-none">{d.getUTCDate()}</span>
       <span className="block pb-1.5 pt-0.5 text-[10px] uppercase tracking-[0.14em] text-muted">
         {weekdayShort.format(d)}
       </span>
@@ -59,7 +59,7 @@ function TicketDate({ date }: { date: string }) {
 function EventCover({ event }: { event: EventItem }) {
   const walk = isWalk(event);
   return (
-    <div className="relative aspect-[16/8] overflow-hidden">
+    <div className="relative aspect-[16/7] overflow-hidden">
       {event.image ? (
         <Image
           src={event.image}
@@ -89,7 +89,7 @@ const avatarTones = ["bg-soft", "bg-walk"];
 function HostLine({ host }: { host: { name: string; photo?: string } }) {
   const tone = avatarTones[host.name.length % avatarTones.length];
   return (
-    <div className="mt-3 flex items-center gap-2">
+    <div className="mt-2 flex items-center gap-2">
       {host.photo ? (
         <Image
           src={host.photo}
@@ -207,10 +207,10 @@ export default function EventsExplorer({
                     >
                       <EventCover event={e} />
 
-                      <div className="relative p-5 sm:p-6">
+                      <div className="relative px-5 pb-5 pt-4">
                         <TicketDate date={e.date} />
 
-                        <div className="flex flex-wrap items-center gap-2 pr-20">
+                        <div className="flex flex-wrap items-center gap-2 pr-16">
                           <span
                             className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium ${
                               isWalk(e) ? "bg-walk" : "bg-soft"
@@ -228,7 +228,7 @@ export default function EventsExplorer({
                           )}
                         </div>
 
-                        <p className="mt-3 pr-20 font-serif text-xl leading-snug tracking-[-0.01em]">
+                        <p className="mt-2 pr-16 font-serif text-xl leading-snug tracking-[-0.01em]">
                           {e.title}
                         </p>
                         <p className="mt-1 text-sm text-accent">
@@ -239,12 +239,12 @@ export default function EventsExplorer({
 
                         {e.host && <HostLine host={e.host} />}
 
-                        <p className="mt-3 text-sm text-muted">{e.blurb}</p>
-                        <p className="mt-4 text-xs text-muted">
+                        <p className="mt-2 line-clamp-3 text-sm text-muted">{e.blurb}</p>
+                        <p className="mt-3 text-xs text-muted">
                           {e.price ? `${e.where} · ${e.price}` : e.where}
                         </p>
                         {e.href ? (
-                          <span className="mt-4 inline-flex items-center gap-1 text-sm text-accent">
+                          <span className="mt-3 inline-flex items-center gap-1 text-sm text-accent">
                             <SignUpCue />
                             <span
                               aria-hidden
@@ -255,7 +255,7 @@ export default function EventsExplorer({
                           </span>
                         ) : (
                           isWalk(e) && (
-                            <JustShowUpCue className="mt-4 inline-block text-sm text-accent" />
+                            <JustShowUpCue className="mt-3 inline-block text-sm text-accent" />
                           )
                         )}
                       </div>
