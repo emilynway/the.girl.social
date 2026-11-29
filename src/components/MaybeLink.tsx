@@ -1,5 +1,10 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { HTMLAttributes, ReactNode } from "react";
+
+type Interaction = Pick<
+  HTMLAttributes<HTMLElement>,
+  "onMouseEnter" | "onMouseLeave" | "onFocus" | "onBlur"
+>;
 
 /**
  * A link when the event has a page, otherwise a plain block with the same look.
@@ -10,15 +15,16 @@ export default function MaybeLink({
   className,
   title,
   children,
+  ...interaction
 }: {
   href?: string;
   className: string;
   title?: string;
   children: ReactNode;
-}) {
+} & Interaction) {
   if (!href) {
     return (
-      <div className={className} title={title}>
+      <div className={className} title={title} {...interaction}>
         {children}
       </div>
     );
@@ -31,13 +37,14 @@ export default function MaybeLink({
         rel="noopener noreferrer"
         className={className}
         title={title}
+        {...interaction}
       >
         {children}
       </a>
     );
   }
   return (
-    <Link href={href} className={className} title={title}>
+    <Link href={href} className={className} title={title} {...interaction}>
       {children}
     </Link>
   );
