@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import MaybeLink, { JustShowUpCue, SignUpCue } from "@/components/MaybeLink";
+import MaybeLink, { SignUpCue } from "@/components/MaybeLink";
 import { isWalk, type EventItem } from "@/lib/events";
 
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -20,18 +20,6 @@ const monthFormat = new Intl.DateTimeFormat("en-GB", {
   timeZone: "UTC",
 });
 
-const dayFormat = new Intl.DateTimeFormat("en-GB", {
-  weekday: "long",
-  day: "numeric",
-  month: "long",
-  timeZone: "UTC",
-});
-
-function formatDay(date: string) {
-  const [y, m, d] = date.split("-").map(Number);
-  return dayFormat.format(new Date(Date.UTC(y, m - 1, d)));
-}
-
 function formatTime(e: EventItem) {
   return e.end ? `${e.start}–${e.end}` : e.start;
 }
@@ -39,10 +27,16 @@ function formatTime(e: EventItem) {
 export default function EventsCalendar({
   events,
   today,
+  activeSlug = null,
+  onActivate,
 }: {
   events: EventItem[];
   /** Today's date in Oslo, YYYY-MM-DD. Passed in so server and client agree. */
   today: string;
+  /** Event to light up, e.g. the card being hovered in the list. */
+  activeSlug?: string | null;
+  /** Called when an event in the calendar is hovered or focused (null on leave). */
+  onActivate?: (slug: string | null) => void;
 }) {
   // Open on the month of the next upcoming event, or this month if none.
   const next = events.find((e) => e.date >= today);
@@ -52,6 +46,18 @@ export default function EventsCalendar({
     month: startDate[1] - 1,
   });
 
+  // When an event is highlighted from the list, jump to its month.
+  const active = activeSlug ? events.find((e) => e.slug === activeSlug) : undefined;
+  const activeMonth = active?.date.slice(0, 7);
+  const [shownFor, setShownFor] = useState(activeMonth);
+  if (activeMonth !== shownFor) {
+    setShownFor(activeMonth);
+    if (activeMonth) {
+      const [y, m] = activeMonth.split("-").map(Number);
+      if (view.year !== y || view.month !== m - 1) setView({ year: y, month: m - 1 });
+    }
+  }
+
   const { year, month } = view;
   const firstWeekday = (new Date(Date.UTC(year, month, 1)).getUTCDay() + 6) % 7; // Monday first
   const daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
@@ -60,9 +66,6 @@ export default function EventsCalendar({
     ...Array.from({ length: daysInMonth }, (_, i) => i + 1),
   ];
   while (cells.length % 7 !== 0) cells.push(null);
-
-  const monthPrefix = `${year}-${pad(month + 1)}`;
-  const monthEvents = events.filter((e) => e.date.startsWith(monthPrefix));
 
   function shift(delta: number) {
     setView(({ year, month }) => {
@@ -136,12 +139,13 @@ export default function EventsCalendar({
             const dayEvents = day ? events.filter((e) => e.date === date) : [];
             const isToday = date === today;
             const isWeekend = i % 7 >= 5;
+            const hasActive = active?.date === date;
             return (
               <div
                 key={i}
-                className={`min-h-16 border-b border-r border-border p-1.5 sm:min-h-28 sm:p-2 [&:nth-child(7n)]:border-r-0 ${
+                className={`min-h-16 border-b border-r border-border p-1.5 transition-colors duration-200 sm:min-h-28 sm:p-2 [&:nth-child(7n)]:border-r-0 ${
                   day ? "" : "bg-card/60"
-                } ${isWeekend && day ? "bg-card/40" : ""}`}
+                } ${hasActive ? "bg-soft/40" : isWeekend && day ? "bg-card/40" : ""}`}
               >
                 {day && (
                   <>
@@ -157,28 +161,39 @@ export default function EventsCalendar({
                     <div className="mt-1 flex flex-col gap-1">
                       {dayEvents.map((e) => {
                         const past = e.date < today;
+                        const isActive = e.slug === activeSlug;
                         return (
                           <MaybeLink
                             key={e.slug}
                             href={e.href}
                             title={`${e.title}, ${formatTime(e)}`}
-                            className={`rounded-md px-1.5 py-1 text-[11px] leading-tight transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:text-xs ${
+                            onMouseEnter={() => onActivate?.(e.slug)}
+                            onMouseLeave={() => onActivate?.(null)}
+                            onFocus={() => onActivate?.(e.slug)}
+                            onBlur={() => onActivate?.(null)}
+                            className={`rounded-md px-1.5 py-1 text-[11px] leading-tight transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:text-xs ${
                               past
                                 ? "bg-card text-muted hover:text-foreground"
                                 : isWalk(e)
                                   ? "bg-walk text-foreground hover:bg-walk/70"
                                   : "bg-soft text-foreground hover:bg-soft/70"
+                            } ${
+                              isActive
+                                ? "relative z-10 scale-[1.04] shadow-md ring-2 ring-foreground"
+                                : ""
                             }`}
                           >
                             <span className="block font-medium">{e.start}</span>
-                            <span className="hidden sm:block">{e.title}</span>
+                            <span className="hidden sm:line-clamp-2">{e.title}</span>
                             <span className="sr-only sm:hidden">{e.title}</span>
                             {!past &&
                               (e.href ? (
                                 <SignUpCue className="mt-1 hidden sm:block" />
                               ) : (
                                 isWalk(e) && (
-                                  <JustShowUpCue className="mt-1 hidden sm:block" />
+                                  <span className="mt-1 hidden font-medium sm:block">
+                                    Just show up
+                                  </span>
                                 )
                               ))}
                           </MaybeLink>
@@ -193,47 +208,6 @@ export default function EventsCalendar({
         </div>
       </div>
 
-      <div className="mt-8">
-        <h3 className="text-xs font-medium uppercase tracking-[0.14em] text-muted">
-          This month
-        </h3>
-        {monthEvents.length === 0 ? (
-          <p className="mt-4 text-sm text-muted">
-            Nothing on the calendar for this month yet.
-          </p>
-        ) : (
-          <ul className="mt-4 flex flex-col divide-y divide-border border-y border-border">
-            {monthEvents.map((e) => (
-              <li key={e.slug}>
-                <MaybeLink
-                  href={e.href}
-                  className="flex flex-col gap-1 py-4 transition sm:flex-row sm:items-baseline sm:gap-6 [a&]:hover:text-accent"
-                >
-                  <span className="w-56 shrink-0 text-sm text-muted">
-                    {formatDay(e.date)} · {formatTime(e)}
-                  </span>
-                  <span className="flex items-center gap-2 font-medium">
-                    <span
-                      aria-hidden
-                      className={`h-2.5 w-2.5 shrink-0 rounded-full ${isWalk(e) ? "bg-walk" : "bg-soft"}`}
-                    />
-                    {e.title}
-                  </span>
-                  <span className="text-sm text-muted sm:ml-auto">{e.where}</span>
-                  {e.date >= today &&
-                    (e.href ? (
-                      <SignUpCue className="text-sm text-accent sm:shrink-0" />
-                    ) : (
-                      isWalk(e) && (
-                        <JustShowUpCue className="text-sm text-accent sm:shrink-0" />
-                      )
-                    ))}
-                </MaybeLink>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
     </div>
   );
 }

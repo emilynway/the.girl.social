@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import EventsCalendar from "@/components/EventsCalendar";
-import MaybeLink, { JustShowUpCue, SignUpCue } from "@/components/MaybeLink";
-import NewsletterForm from "@/components/NewsletterForm";
-import { events, isWalk, sortedEvents, todayInOslo } from "@/lib/events";
+import EventsExplorer from "@/components/EventsExplorer";
+import MaybeLink from "@/components/MaybeLink";
+import { events, sortedEvents, todayInOslo } from "@/lib/events";
 
 export const metadata: Metadata = {
   title: "Events | Oslo Girl Social",
@@ -32,7 +31,7 @@ export default function EventsPage() {
   const past = all.filter((e) => e.date < today).reverse();
 
   return (
-    <div className="mx-auto max-w-5xl px-6 py-20">
+    <div className="mx-auto max-w-6xl px-6 py-20">
       <span className="tag">Events</span>
       <h1 className="mt-4 font-serif text-4xl font-normal tracking-[-0.015em] sm:text-5xl">
         Come alone, most people do.
@@ -61,71 +60,12 @@ export default function EventsPage() {
         .
       </p>
 
-      <section className="mt-12" aria-labelledby="coming-up">
-        <h2
-          id="coming-up"
-          className="text-xs font-medium uppercase tracking-[0.14em] text-muted"
-        >
-          Coming up
-        </h2>
-        {upcoming.length > 0 ? (
-          <ul className="mt-4 grid gap-4 sm:grid-cols-2">
-            {upcoming.map((e) => (
-              <li key={e.slug}>
-                <MaybeLink
-                  href={e.href}
-                  className={`block h-full rounded-xl border border-border border-l-4 p-6 transition [a&]:hover:bg-card ${
-                    isWalk(e) ? "border-l-walk" : "border-l-soft"
-                  }`}
-                >
-                  <span
-                    className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium ${
-                      isWalk(e) ? "bg-walk" : "bg-soft"
-                    }`}
-                  >
-                    {isWalk(e) ? "Walk" : "Event"}
-                  </span>
-                  <p className="mt-3 text-sm text-accent">
-                    {formatDate(e.date)} · {e.start}
-                    {e.end ? `–${e.end}` : ""}
-                  </p>
-                  <p className="mt-2 font-serif text-xl tracking-[-0.01em]">
-                    {e.title}
-                  </p>
-                  <p className="mt-2 text-sm text-muted">{e.blurb}</p>
-                  <p className="mt-4 text-xs text-muted">
-                    {e.price ? `${e.where} · ${e.price}` : e.where}
-                  </p>
-                  {e.href ? (
-                    <SignUpCue className="mt-4 inline-block text-sm text-accent" />
-                  ) : (
-                    isWalk(e) && (
-                      <JustShowUpCue className="mt-4 inline-block text-sm text-accent" />
-                    )
-                  )}
-                </MaybeLink>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <div className="mt-4 rounded-xl border border-border bg-card p-6 sm:p-8">
-            <p className="font-serif text-xl tracking-[-0.01em]">
-              Nothing is booked right now.
-            </p>
-            <p className="mt-2 max-w-xl text-sm text-muted">
-              The next date is on its way. Join the list and you will hear about
-              it first, or follow along on Instagram.
-            </p>
-            <div className="mt-6 max-w-md">
-              <NewsletterForm />
-            </div>
-          </div>
-        )}
-      </section>
+      <div className="mt-12">
+        <EventsExplorer upcoming={upcoming} all={all} today={today} />
+      </div>
 
-      <section className="mt-16" aria-label="Calendar">
-        <EventsCalendar events={all} today={today} />
-        <p className="mt-6 max-w-2xl text-sm text-muted">
+      <section className="mt-10" aria-label="Get involved">
+        <p className="max-w-2xl text-sm text-muted">
           Most of our events are planned and organised by community members.
           You&apos;ll find more info, and plenty of spontaneous plans, in our
           WhatsApp community. Not in it yet?{" "}
