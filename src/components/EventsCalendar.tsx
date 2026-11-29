@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import MaybeLink, { SignUpCue } from "@/components/MaybeLink";
+import MaybeLink from "@/components/MaybeLink";
 import { isWalk, type EventItem } from "@/lib/events";
 
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -186,16 +186,11 @@ export default function EventsCalendar({
                             <span className="block font-medium">{e.start}</span>
                             <span className="hidden sm:line-clamp-2">{e.title}</span>
                             <span className="sr-only sm:hidden">{e.title}</span>
-                            {!past &&
-                              (e.href ? (
-                                <SignUpCue className="mt-1 hidden sm:block" />
-                              ) : (
-                                isWalk(e) && (
-                                  <span className="mt-1 hidden font-medium sm:block">
-                                    Just show up
-                                  </span>
-                                )
-                              ))}
+                            {!past && !e.href && isWalk(e) && (
+                              <span className="mt-1 hidden font-medium sm:block">
+                                Just show up
+                              </span>
+                            )}
                           </MaybeLink>
                         );
                       })}

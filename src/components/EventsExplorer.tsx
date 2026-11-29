@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import AddToCalendar from "@/components/AddToCalendar";
 import EventsCalendar from "@/components/EventsCalendar";
 import MaybeLink, { JustShowUpCue, SignUpCue } from "@/components/MaybeLink";
 import NewsletterForm from "@/components/NewsletterForm";
@@ -197,58 +198,68 @@ export default function EventsExplorer({
                       else cardRefs.current.delete(e.slug);
                     }}
                   >
-                    <MaybeLink
-                      href={e.href}
+                    <div
                       onMouseEnter={() => activate(e.slug, "list")}
                       onMouseLeave={() => activate(null, "list")}
                       onFocus={() => activate(e.slug, "list")}
                       onBlur={() => activate(null, "list")}
-                      className={`group block overflow-hidden rounded-2xl border bg-background transition duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                      className={`group overflow-hidden rounded-2xl border bg-background transition duration-200 ${
                         isActive
                           ? "border-foreground/30 shadow-lg lg:-translate-y-0.5"
                           : "border-border hover:shadow-md"
                       }`}
                     >
-                      <EventCover event={e} />
+                      <MaybeLink
+                        href={e.href}
+                        className="block focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+                      >
+                        <EventCover event={e} />
 
-                      <div className="relative px-5 pb-4 pt-3">
-                        <TicketDate date={e.date} />
+                        <div className="relative px-5 pb-2 pt-3">
+                          <TicketDate date={e.date} />
 
-                        <div className="flex flex-wrap items-center gap-2 pr-16">
-                          <span
-                            className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium ${
-                              isWalk(e) ? "bg-walk" : "bg-soft"
-                            }`}
-                          >
-                            {isWalk(e) ? "Walk" : "Event"}
-                          </span>
-                          {i === 0 && (
-                            <span className="inline-block rounded-full bg-foreground px-2.5 py-0.5 text-xs font-medium text-background">
-                              Next up
+                          <div className="flex flex-wrap items-center gap-2 pr-16">
+                            <span
+                              className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-medium ${
+                                isWalk(e) ? "bg-walk" : "bg-soft"
+                              }`}
+                            >
+                              {isWalk(e) ? "Walk" : "Event"}
                             </span>
-                          )}
-                          {soon && (
-                            <span className="text-xs font-medium text-accent">{soon}</span>
-                          )}
+                            {i === 0 && (
+                              <span className="inline-block rounded-full bg-foreground px-2.5 py-0.5 text-xs font-medium text-background">
+                                Next up
+                              </span>
+                            )}
+                            {soon && (
+                              <span className="text-xs font-medium text-accent">{soon}</span>
+                            )}
+                          </div>
+
+                          <p className="mt-2 pr-16 font-serif text-xl leading-snug tracking-[-0.01em]">
+                            {e.title}
+                          </p>
+                          <p className="mt-1 text-sm text-accent">
+                            <span className="sr-only">{formatDate(e.date)}, </span>
+                            {e.start}
+                            {e.end ? `–${e.end}` : ""}
+                          </p>
+
+                          {e.host && <HostLine host={e.host} />}
+
+                          <p className="mt-2 line-clamp-2 text-sm text-muted">{e.blurb}</p>
+                          <p className="mt-2 text-xs text-muted">
+                            {e.price ? `${e.where} · ${e.price}` : e.where}
+                          </p>
                         </div>
+                      </MaybeLink>
 
-                        <p className="mt-2 pr-16 font-serif text-xl leading-snug tracking-[-0.01em]">
-                          {e.title}
-                        </p>
-                        <p className="mt-1 text-sm text-accent">
-                          <span className="sr-only">{formatDate(e.date)}, </span>
-                          {e.start}
-                          {e.end ? `–${e.end}` : ""}
-                        </p>
-
-                        {e.host && <HostLine host={e.host} />}
-
-                        <p className="mt-2 line-clamp-2 text-sm text-muted">{e.blurb}</p>
-                        <p className="mt-2 text-xs text-muted">
-                          {e.price ? `${e.where} · ${e.price}` : e.where}
-                        </p>
+                      <div className="flex items-center justify-between gap-3 px-5 pb-4 pt-2">
                         {e.href ? (
-                          <span className="mt-2 inline-flex items-center gap-1 text-sm text-accent">
+                          <MaybeLink
+                            href={e.href}
+                            className="inline-flex items-center gap-1 text-sm text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                          >
                             <SignUpCue />
                             <span
                               aria-hidden
@@ -256,14 +267,15 @@ export default function EventsExplorer({
                             >
                               →
                             </span>
-                          </span>
+                          </MaybeLink>
+                        ) : isWalk(e) ? (
+                          <JustShowUpCue className="text-sm text-accent" />
                         ) : (
-                          isWalk(e) && (
-                            <JustShowUpCue className="mt-2 inline-block text-sm text-accent" />
-                          )
+                          <span />
                         )}
+                        <AddToCalendar event={e} />
                       </div>
-                    </MaybeLink>
+                    </div>
                   </li>
                 );
               })}
