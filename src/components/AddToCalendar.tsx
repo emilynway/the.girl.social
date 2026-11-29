@@ -138,7 +138,7 @@ export default function AddToCalendar({ event }: { event: EventItem }) {
         onClick={() => setOpen((o) => !o)}
         className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs font-medium transition hover:border-foreground/30 hover:bg-card focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       >
-        <span aria-hidden>📅</span> Add to calendar
+        Add to calendar
       </button>
       {open && (
         <div
