@@ -215,10 +215,13 @@ export const events: EventItem[] = [
     slug: "holiday-treat-swap-2026-12-14",
     title: "Your favourite holiday treat swap",
     date: "2026-12-14",
-    start: "Time TBC",
-    where: "Details coming soon",
+    start: "18:00",
+    end: "21:00",
+    where: "Kiosken Bar, Tordenskiolds gate 19",
+    price: "Free",
     blurb:
-      "Bring your favourite holiday treat to share and swap with the girls. Time and place will be shared on our Instagram soon.",
+      "Bring your favourite holiday treat to share and swap with the girls, and take home a few new favourites.",
+    href: "https://luma.com/3cyrje4m",
   },
 ];
 
