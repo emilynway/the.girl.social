@@ -2,23 +2,27 @@ import NewsletterForm from "@/components/NewsletterForm";
 import VibeQuiz from "@/components/VibeQuiz";
 import FounderStory from "@/components/FounderStory";
 import CommunityPhotos from "@/components/CommunityPhotos";
+import HeroCollage from "@/components/HeroCollage";
 
 export default function Home() {
   return (
     <div>
-      <section className="mx-auto max-w-3xl px-6 pb-14 pt-20 text-center sm:pb-20 sm:pt-28">
-        <span className="tag">Est. in Oslo</span>
-        <h1 className="mt-8 font-serif text-5xl font-normal leading-[1.08] tracking-[-0.02em] sm:text-6xl">
-          Building a life in Oslo hits different with your people around.
-        </h1>
-        <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-muted">
-          We&apos;re the social club making that part easier: real-life
-          meetups, real friendships, and yes, occasional small talk about
-          the weather.
-        </p>
-        <div className="mt-10 flex justify-center">
-          <NewsletterForm />
+      <section className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-14 pt-16 sm:pb-20 sm:pt-24 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
+        <div className="text-center lg:text-left">
+          <span className="tag">Est. in Oslo</span>
+          <h1 className="mt-8 font-serif text-5xl font-normal leading-[1.08] tracking-[-0.02em] sm:text-6xl">
+            Building a life in Oslo hits different with your people around.
+          </h1>
+          <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed text-muted lg:mx-0">
+            We&apos;re the social club making that part easier: real-life
+            meetups, real friendships, and yes, occasional small talk about
+            the weather.
+          </p>
+          <div className="mt-10 flex justify-center lg:justify-start lg:[&>div]:mx-0">
+            <NewsletterForm />
+          </div>
         </div>
+        <HeroCollage />
       </section>
 
       <CommunityPhotos />
