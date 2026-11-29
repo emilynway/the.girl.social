@@ -48,7 +48,7 @@ export default function HeroCollage() {
 
       {/* Stickers */}
       <span className="absolute left-2 top-0 z-30 -rotate-6 rounded-full bg-soft px-3 py-1.5 text-xs font-medium shadow-sm sm:text-sm">
-        Come solo 💕
+        Come solo ❣️
       </span>
       <span className="absolute -bottom-2 left-6 z-40 rotate-[4deg] rounded-full bg-walk px-3 py-1.5 text-xs font-medium shadow-sm sm:-bottom-3 sm:left-10 sm:text-sm">
         New friends this way →
@@ -59,7 +59,7 @@ export default function HeroCollage() {
         aria-hidden
         className="hero-float absolute right-2 top-1/2 z-40 text-3xl drop-shadow-sm sm:right-0"
       >
-        💘
+        ❣️
       </span>
     </div>
   );
