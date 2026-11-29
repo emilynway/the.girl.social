@@ -42,7 +42,7 @@ function TicketDate({ date }: { date: string }) {
   return (
     <div
       aria-hidden
-      className="absolute -top-9 right-5 w-14 overflow-hidden rounded-xl border border-border bg-background text-center shadow-md"
+      className="absolute -top-8 right-5 w-14 overflow-hidden rounded-xl border border-border bg-background text-center shadow-md"
     >
       <span className="block bg-accent py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-background">
         {monthShort.format(d)}
@@ -59,7 +59,7 @@ function TicketDate({ date }: { date: string }) {
 function EventCover({ event }: { event: EventItem }) {
   const walk = isWalk(event);
   return (
-    <div className="relative aspect-[16/7] overflow-hidden">
+    <div className="relative aspect-[16/6] overflow-hidden">
       {event.image ? (
         <Image
           src={event.image}
@@ -207,7 +207,7 @@ export default function EventsExplorer({
                     >
                       <EventCover event={e} />
 
-                      <div className="relative px-5 pb-5 pt-4">
+                      <div className="relative px-5 pb-4 pt-3">
                         <TicketDate date={e.date} />
 
                         <div className="flex flex-wrap items-center gap-2 pr-16">
@@ -239,12 +239,12 @@ export default function EventsExplorer({
 
                         {e.host && <HostLine host={e.host} />}
 
-                        <p className="mt-2 line-clamp-3 text-sm text-muted">{e.blurb}</p>
-                        <p className="mt-3 text-xs text-muted">
+                        <p className="mt-2 line-clamp-2 text-sm text-muted">{e.blurb}</p>
+                        <p className="mt-2 text-xs text-muted">
                           {e.price ? `${e.where} · ${e.price}` : e.where}
                         </p>
                         {e.href ? (
-                          <span className="mt-3 inline-flex items-center gap-1 text-sm text-accent">
+                          <span className="mt-2 inline-flex items-center gap-1 text-sm text-accent">
                             <SignUpCue />
                             <span
                               aria-hidden
@@ -255,7 +255,7 @@ export default function EventsExplorer({
                           </span>
                         ) : (
                           isWalk(e) && (
-                            <JustShowUpCue className="mt-3 inline-block text-sm text-accent" />
+                            <JustShowUpCue className="mt-2 inline-block text-sm text-accent" />
                           )
                         )}
                       </div>
