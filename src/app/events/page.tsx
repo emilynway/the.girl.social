@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import EventsCalendar from "@/components/EventsCalendar";
-import MaybeLink from "@/components/MaybeLink";
+import MaybeLink, { SignUpCue } from "@/components/MaybeLink";
 import NewsletterForm from "@/components/NewsletterForm";
 import { events, isWalk, sortedEvents, todayInOslo } from "@/lib/events";
 
@@ -96,6 +96,7 @@ export default function EventsPage() {
                   <p className="mt-4 text-xs text-muted">
                     {e.price ? `${e.where} · ${e.price}` : e.where}
                   </p>
+                  {e.href && <SignUpCue className="mt-4 inline-block text-sm text-accent" />}
                 </MaybeLink>
               </li>
             ))}

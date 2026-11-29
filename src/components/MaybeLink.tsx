@@ -1,7 +1,10 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-/** A link when the event has a page, otherwise a plain block with the same look. */
+/**
+ * A link when the event has a page, otherwise a plain block with the same look.
+ * External links (Luma, iHobby, ...) open in a new tab so the events page stays open.
+ */
 export default function MaybeLink({
   href,
   className,
@@ -20,9 +23,33 @@ export default function MaybeLink({
       </div>
     );
   }
+  if (/^https?:\/\//.test(href)) {
+    return (
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={className}
+        title={title}
+      >
+        {children}
+      </a>
+    );
+  }
   return (
     <Link href={href} className={className} title={title}>
       {children}
     </Link>
+  );
+}
+
+/** Underlined "Sign up" cue shown on upcoming events that have a link. */
+export function SignUpCue({ className = "" }: { className?: string }) {
+  return (
+    <span
+      className={`font-medium underline decoration-1 underline-offset-4 ${className}`}
+    >
+      Sign up
+    </span>
   );
 }
