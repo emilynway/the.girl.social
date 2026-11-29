@@ -3,24 +3,12 @@ import Image from "next/image";
 // Real moments from our most-loved Instagram posts (@oslogirlsocial).
 const photos = [
   {
-    src: "/community/sunday-walk-crew.webp",
-    alt: "A big group of Oslo Girl Social members smiling together on a Sunday walk",
-  },
-  {
     src: "/community/forest-walk.webp",
     alt: "Members walking together along a forest trail outside Oslo",
   },
   {
-    src: "/community/yoga-in-the-park.webp",
-    alt: "Women stretching together during yoga in the park",
-  },
-  {
     src: "/community/walk-with-dog.webp",
     alt: "A group of members gathered for a walk on a sunny day, with a dog in front",
-  },
-  {
-    src: "/community/workshop.webp",
-    alt: "Members working side by side at a creative workshop",
   },
   {
     src: "/community/autumn-walk.webp",
@@ -31,7 +19,7 @@ const photos = [
 export default function CommunityPhotos() {
   return (
     <section className="mx-auto max-w-5xl px-6 pb-24 sm:pb-32">
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+      <div className="grid grid-cols-3 gap-2 sm:gap-4">
         {photos.map((photo) => (
           <div
             key={photo.src}
