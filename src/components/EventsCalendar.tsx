@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import MaybeLink, { SignUpCue } from "@/components/MaybeLink";
+import MaybeLink, { JustShowUpCue, SignUpCue } from "@/components/MaybeLink";
 import { isWalk, type EventItem } from "@/lib/events";
 
 const WEEKDAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
@@ -173,9 +173,14 @@ export default function EventsCalendar({
                             <span className="block font-medium">{e.start}</span>
                             <span className="hidden sm:block">{e.title}</span>
                             <span className="sr-only sm:hidden">{e.title}</span>
-                            {e.href && !past && (
-                              <SignUpCue className="mt-1 hidden sm:block" />
-                            )}
+                            {!past &&
+                              (e.href ? (
+                                <SignUpCue className="mt-1 hidden sm:block" />
+                              ) : (
+                                isWalk(e) && (
+                                  <JustShowUpCue className="mt-1 hidden sm:block" />
+                                )
+                              ))}
                           </MaybeLink>
                         );
                       })}
@@ -215,9 +220,14 @@ export default function EventsCalendar({
                     {e.title}
                   </span>
                   <span className="text-sm text-muted sm:ml-auto">{e.where}</span>
-                  {e.href && e.date >= today && (
-                    <SignUpCue className="text-sm text-accent sm:shrink-0" />
-                  )}
+                  {e.date >= today &&
+                    (e.href ? (
+                      <SignUpCue className="text-sm text-accent sm:shrink-0" />
+                    ) : (
+                      isWalk(e) && (
+                        <JustShowUpCue className="text-sm text-accent sm:shrink-0" />
+                      )
+                    ))}
                 </MaybeLink>
               </li>
             ))}

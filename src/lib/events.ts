@@ -213,7 +213,7 @@ export const events: EventItem[] = [
   },
   {
     slug: "holiday-treat-swap-2026-12-14",
-    title: "Your favourite holiday treat swap",
+    title: "Your favourite holiday treat swap with Leena",
     date: "2026-12-14",
     start: "18:00",
     end: "21:00",

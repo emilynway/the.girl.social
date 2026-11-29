@@ -53,3 +53,8 @@ export function SignUpCue({ className = "" }: { className?: string }) {
     </span>
   );
 }
+
+/** Shown on upcoming walks with no sign-up link: they are drop-in. */
+export function JustShowUpCue({ className = "" }: { className?: string }) {
+  return <span className={`font-medium ${className}`}>No sign-up, just show up</span>;
+}
