@@ -15,7 +15,7 @@ export type EventItem = {
   href?: string;
   /** "walk" or "event". Leave out and it is worked out from the title (anything with "walk" in it is a walk). */
   kind?: "walk" | "event";
-  /** Cover photo for the card, e.g. "/events/covers/my-event.jpg". Leave out for a coloured banner instead. */
+  /** Cover photo for the card, e.g. "/events/covers/my-event.jpg". Leave out to use the default community photo. */
   image?: string;
   /**
    * Who is hosting. `role` is a short line under their name (e.g. "Community lead").

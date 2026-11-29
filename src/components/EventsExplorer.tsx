@@ -56,26 +56,20 @@ function TicketDate({ date }: { date: string }) {
   );
 }
 
-/** Photo banner, or a soft coloured banner when the event has no photo yet. */
+/** Default cover for events that don't have their own photo yet. */
+const DEFAULT_COVER = "/events/covers/default-winter-fire.jpg";
+
+/** Photo banner: the event's own photo, or the default community photo. */
 function EventCover({ event }: { event: EventItem }) {
-  const walk = isWalk(event);
   return (
-    <div className="relative aspect-[16/6] overflow-hidden">
-      {event.image ? (
-        <Image
-          src={event.image}
-          alt=""
-          fill
-          sizes="(min-width: 1024px) 460px, 100vw"
-          className="object-cover transition duration-500 group-hover:scale-[1.03]"
-        />
-      ) : (
-        <div
-          className={`h-full w-full bg-gradient-to-br ${
-            walk ? "from-walk via-walk/70 to-background" : "from-soft via-soft/70 to-background"
-          }`}
-        />
-      )}
+    <div className="relative aspect-[16/6] overflow-hidden bg-card">
+      <Image
+        src={event.image ?? DEFAULT_COVER}
+        alt=""
+        fill
+        sizes="(min-width: 1024px) 460px, 100vw"
+        className="object-cover transition duration-500 group-hover:scale-[1.03]"
+      />
     </div>
   );
 }
