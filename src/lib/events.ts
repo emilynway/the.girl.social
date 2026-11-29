@@ -175,6 +175,51 @@ export const events: EventItem[] = [
     blurb:
       "Community lead Julie leads the crew from outside Nydalen T-bane station, following the river downhill and ending with coffee at Mathallen.",
   },
+  {
+    slug: "watercolor-paint-and-sip-2026-12-04",
+    title: "Watercolour Paint & Sip with Dee Harlow Art",
+    date: "2026-12-04",
+    start: "16:30",
+    end: "19:00",
+    where: "Åpent Bakeri Lille Tøyen",
+    price: "295 kr for OGS members (395 kr regular)",
+    blurb:
+      "A cosy watercolour paint-and-sip with Dee Harlow Art. No experience needed and all materials are included. Spots are limited.",
+    href: "https://www.ihobby.no/nb/aktiviteter/watercolor-paint-sip-fridays",
+  },
+  {
+    slug: "julebrus-taste-off-2026-12-10",
+    title: "Julebrus Taste-Off with Leena",
+    date: "2026-12-10",
+    start: "18:00",
+    end: "20:00",
+    where: "Happis, Rostockgata 77",
+    price: "150 kr",
+    blurb:
+      "Which Julebrus is actually the best in Norway? We'll taste different brands and regional favourites, rate them all and crown our champion. Hosted by community lead Leena. Space is limited.",
+    href: "https://luma.com/8nzbe2t7",
+  },
+  {
+    slug: "watercolor-christmas-cards-2026-12-12",
+    title: "Watercolour Christmas cards & gift tags workshop",
+    date: "2026-12-12",
+    start: "11:00",
+    end: "13:00",
+    where: "Kreatima Studio, Bogstadveien 1",
+    price: "295 kr for OGS members (395 kr regular)",
+    blurb:
+      "Paint your own Christmas cards and gift tags with Dee Harlow Art. No experience needed and all materials are included. Spots are limited.",
+    href: "https://www.ihobby.no/nb/aktiviteter/watercolor-christmas-cards-gift-tags-workshop",
+  },
+  {
+    slug: "holiday-treat-swap-2026-12-14",
+    title: "Your favourite holiday treat swap",
+    date: "2026-12-14",
+    start: "Time TBC",
+    where: "Details coming soon",
+    blurb:
+      "Bring your favourite holiday treat to share and swap with the girls. Time and place will be shared on our Instagram soon.",
+  },
 ];
 
 export function sortedEvents(list: EventItem[] = events) {
