@@ -17,8 +17,11 @@ export type EventItem = {
   kind?: "walk" | "event";
   /** Cover photo for the card, e.g. "/events/covers/my-event.jpg". Leave out for a coloured banner instead. */
   image?: string;
-  /** Who is hosting. `photo` is optional; without it the card shows their initial. Only add a photo with their OK. */
-  host?: { name: string; photo?: string };
+  /**
+   * Who is hosting. `role` is a short line under their name (e.g. "Community lead").
+   * `photo` is optional; without it the card shows their initial. Only add a photo with their OK.
+   */
+  host?: { name: string; role?: string; photo?: string };
 };
 
 export function isWalk(e: EventItem): boolean {
@@ -178,7 +181,7 @@ export const events: EventItem[] = [
     price: "Free",
     blurb:
       "Community lead Julie leads the crew from outside Nydalen T-bane station, following the river downhill and ending with coffee at Mathallen.",
-    host: { name: "Julie" },
+    host: { name: "Julie", role: "Community lead" },
   },
   {
     slug: "watercolor-paint-and-sip-2026-12-04",
@@ -192,7 +195,7 @@ export const events: EventItem[] = [
       "A cosy watercolour paint-and-sip with Dee Harlow Art. No experience needed and all materials are included. Spots are limited.",
     href: "https://www.ihobby.no/nb/aktiviteter/watercolor-paint-sip-fridays",
     image: "/events/covers/watercolor-workshop.jpg",
-    host: { name: "Dee Harlow Art" },
+    host: { name: "Dee", role: "Watercolour artist, Dee Harlow Art" },
   },
   {
     slug: "julebrus-taste-off-2026-12-10",
@@ -206,7 +209,7 @@ export const events: EventItem[] = [
       "Which Julebrus is actually the best in Norway? We'll taste different brands and regional favourites, rate them all and crown our champion. Hosted by community lead Leena. Space is limited.",
     href: "https://luma.com/8nzbe2t7",
     image: "/events/covers/julebrus-taste-off.jpg",
-    host: { name: "Leena" },
+    host: { name: "Leena", role: "Community lead" },
   },
   {
     slug: "watercolor-christmas-cards-2026-12-12",
@@ -220,7 +223,7 @@ export const events: EventItem[] = [
       "Paint your own Christmas cards and gift tags with Dee Harlow Art. No experience needed and all materials are included. Spots are limited.",
     href: "https://www.ihobby.no/nb/aktiviteter/watercolor-christmas-cards-gift-tags-workshop",
     image: "/events/covers/watercolor-workshop.jpg",
-    host: { name: "Dee Harlow Art" },
+    host: { name: "Dee", role: "Watercolour artist, Dee Harlow Art" },
   },
   {
     slug: "holiday-treat-swap-2026-12-14",
@@ -234,7 +237,7 @@ export const events: EventItem[] = [
       "Bring your favourite holiday treat to share and swap with the girls, and take home a few new favourites.",
     href: "https://luma.com/3cyrje4m",
     image: "/events/covers/holiday-treat-swap.jpg",
-    host: { name: "Leena" },
+    host: { name: "Leena", role: "Community lead" },
   },
 ];
 

@@ -85,29 +85,33 @@ function EventCover({ event }: { event: EventItem }) {
 
 const avatarTones = ["bg-soft", "bg-walk"];
 
-/** "Hosted by …" with a small round avatar (photo if we have one, otherwise an initial). */
-function HostLine({ host }: { host: { name: string; photo?: string } }) {
+/** Warm host line: round avatar (photo if we have one, otherwise an initial), who will greet you, and their role. */
+function HostLine({ host }: { host: { name: string; role?: string; photo?: string } }) {
   const tone = avatarTones[host.name.length % avatarTones.length];
   return (
-    <div className="mt-2 flex items-center gap-2">
+    <div className="mt-2 flex items-center gap-2.5">
       {host.photo ? (
         <Image
           src={host.photo}
           alt=""
-          width={28}
-          height={28}
-          className="h-7 w-7 rounded-full object-cover ring-2 ring-background"
+          width={32}
+          height={32}
+          className="h-8 w-8 shrink-0 rounded-full object-cover ring-2 ring-background"
         />
       ) : (
         <span
           aria-hidden
-          className={`flex h-7 w-7 items-center justify-center rounded-full font-serif text-sm ring-2 ring-background ${tone}`}
+          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full font-serif text-base ring-2 ring-background ${tone}`}
         >
           {host.name.charAt(0)}
         </span>
       )}
-      <span className="text-sm">
-        Hosted by <span className="font-medium">{host.name}</span>
+      <span className="min-w-0 leading-tight">
+        <span className="block text-sm">
+          <span className="font-medium">{host.name}</span> will welcome you{" "}
+          <span aria-hidden>👋</span>
+        </span>
+        {host.role && <span className="block truncate text-xs text-muted">{host.role}</span>}
       </span>
     </div>
   );
