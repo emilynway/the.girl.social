@@ -256,6 +256,8 @@ export const events: EventItem[] = [
     price: "Free to join, pay for your own food and drinks",
     blurb:
       "Dinner together at Oslo Street Food: pick from the food stalls, grab a table with the girls and meet some new faces.",
+    image: "/events/covers/oslo-street-food.jpg",
+    host: { name: "Leena", role: "Community lead, moved here from California" },
   },
 ];
 
