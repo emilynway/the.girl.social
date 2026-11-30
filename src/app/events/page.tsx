@@ -34,7 +34,8 @@ export default function EventsPage() {
     <div className="mx-auto max-w-6xl px-6 py-20">
       <span className="tag">Events</span>
       <h1 className="mt-4 font-serif text-4xl font-normal tracking-[-0.015em] sm:text-5xl">
-        Come alone, most people do.
+        Come alone, most people do{" "}
+        <span aria-hidden className="heart-bob inline-block">❣️</span>
       </h1>
       <p className="mt-4 max-w-2xl text-muted">
         Your new friends are planning things, all you need to do is show up
