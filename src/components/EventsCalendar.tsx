@@ -186,11 +186,6 @@ export default function EventsCalendar({
                             <span className="block font-medium">{e.start}</span>
                             <span className="hidden sm:line-clamp-2">{e.title}</span>
                             <span className="sr-only sm:hidden">{e.title}</span>
-                            {!past && !e.href && isWalk(e) && (
-                              <span className="mt-1 hidden font-medium sm:block">
-                                Just show up
-                              </span>
-                            )}
                           </MaybeLink>
                         );
                       })}
