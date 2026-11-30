@@ -247,6 +247,15 @@ export const events: EventItem[] = [
     image: "/events/covers/holiday-treat-swap.jpg",
     host: { name: "Leena", style: "hosted", title: "community lead" },
   },
+  {
+    slug: "oslo-street-food-dinner-2027-01-11",
+    title: "Oslo Street Food dinner meetup",
+    date: "2027-01-11",
+    start: "Time TBC",
+    where: "Oslo Street Food, Torggata 16",
+    blurb:
+      "Dinner together at Oslo Street Food: pick from the food stalls, grab a table with the girls and meet some new faces.",
+  },
 ];
 
 export function sortedEvents(list: EventItem[] = events) {
