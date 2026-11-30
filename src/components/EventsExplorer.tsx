@@ -74,8 +74,14 @@ function EventCover({ event }: { event: EventItem }) {
   );
 }
 
-/** Warm host line: who will greet you, and a short intro. Shows their photo only if we have one (with their OK). */
-function HostLine({ host }: { host: { name: string; role?: string; photo?: string } }) {
+type Host = NonNullable<EventItem["host"]>;
+
+/**
+ * Host line in one of two styles: "Leena can't wait to welcome you ❣️" (with a short intro
+ * underneath), or "Hosted by community lead, Leena". Shows their photo only if we have one.
+ */
+function HostLine({ host }: { host: Host }) {
+  const hosted = host.style === "hosted";
   return (
     <div className="mt-2 flex items-center gap-2.5">
       {host.photo && (
@@ -87,13 +93,20 @@ function HostLine({ host }: { host: { name: string; role?: string; photo?: strin
           className="h-8 w-8 shrink-0 rounded-full object-cover"
         />
       )}
-      <span className="min-w-0 leading-tight">
-        <span className="block text-sm">
-          <span className="font-medium">{host.name}</span> can&apos;t wait to welcome you{" "}
-          <span aria-hidden>❣️</span>
+      {hosted ? (
+        <span className="text-sm">
+          Hosted by {host.title ? `${host.title}, ` : ""}
+          <span className="font-medium">{host.name}</span>
         </span>
-        {host.role && <span className="block truncate text-xs text-muted">{host.role}</span>}
-      </span>
+      ) : (
+        <span className="min-w-0 leading-tight">
+          <span className="block text-sm">
+            <span className="font-medium">{host.name}</span> can&apos;t wait to welcome you{" "}
+            <span aria-hidden>❣️</span>
+          </span>
+          {host.role && <span className="block truncate text-xs text-muted">{host.role}</span>}
+        </span>
+      )}
     </div>
   );
 }

@@ -18,10 +18,18 @@ export type EventItem = {
   /** Cover photo for the card, e.g. "/events/covers/my-event.jpg". Leave out to use the default community photo. */
   image?: string;
   /**
-   * Who is hosting. `role` is a short line under their name (e.g. "Community lead").
-   * `photo` is optional; without it the card shows their initial. Only add a photo with their OK.
+   * Who is hosting. Two ways to show it on the card, so neighbouring cards don't all read the same:
+   * - "welcome" (default): "Leena can't wait to welcome you ❣️" with `role` as a short line underneath
+   * - "hosted": "Hosted by community lead, Leena", using `title` (lowercase, e.g. "community lead")
+   * `photo` is optional. Only add a photo with their OK.
    */
-  host?: { name: string; role?: string; photo?: string };
+  host?: {
+    name: string;
+    role?: string;
+    title?: string;
+    style?: "welcome" | "hosted";
+    photo?: string;
+  };
 };
 
 export function isWalk(e: EventItem): boolean {
@@ -181,7 +189,7 @@ export const events: EventItem[] = [
     price: "Free",
     blurb:
       "Community lead Julie leads the crew from outside Nydalen T-bane station, following the river downhill and ending with coffee at Mathallen.",
-    host: { name: "Julie", role: "Community lead" },
+    host: { name: "Julie", style: "hosted", title: "community lead" },
   },
   {
     slug: "watercolor-paint-and-sip-2026-12-04",
@@ -223,7 +231,7 @@ export const events: EventItem[] = [
       "Paint your own Christmas cards and gift tags with Dee Harlow Art. No experience needed and all materials are included. Spots are limited.",
     href: "https://www.ihobby.no/nb/aktiviteter/watercolor-christmas-cards-gift-tags-workshop",
     image: "/events/covers/watercolor-workshop.jpg",
-    host: { name: "Dee", role: "Watercolour artist at Dee Harlow Art" },
+    host: { name: "Dee", style: "hosted", title: "watercolour artist" },
   },
   {
     slug: "holiday-treat-swap-2026-12-14",
@@ -237,7 +245,7 @@ export const events: EventItem[] = [
       "Bring your favourite holiday treat to share and swap with the girls, and take home a few new favourites.",
     href: "https://luma.com/3cyrje4m",
     image: "/events/covers/holiday-treat-swap.jpg",
-    host: { name: "Leena", role: "Community lead, moved here from California" },
+    host: { name: "Leena", style: "hosted", title: "community lead" },
   },
 ];
 
