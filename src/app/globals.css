@@ -56,6 +56,14 @@ body {
 .hero-float {
   animation: hero-float 4.5s ease-in-out infinite;
 }
+/* Small bobbing heart, e.g. after the events page heading */
+@keyframes heart-bob {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-4px) rotate(4deg); }
+}
+.heart-bob {
+  animation: heart-bob 3s ease-in-out infinite;
+}
 @media (prefers-reduced-motion: reduce) {
-  .hero-float { animation: none; }
+  .hero-float, .heart-bob { animation: none; }
 }
