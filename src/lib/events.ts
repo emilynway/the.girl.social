@@ -265,7 +265,7 @@ export const events: EventItem[] = [
     slug: "vigeland-park-walk-2026-12-12",
     title: "Vigeland Park walk with Ioana & Karine",
     date: "2026-12-12",
-    start: "Time TBC",
+    start: "10:00",
     where: "Vigeland Park, main gate",
     price: "Free",
     blurb:
