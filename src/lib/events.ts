@@ -270,6 +270,7 @@ export const events: EventItem[] = [
     price: "Free",
     blurb:
       "A walk through Vigeland Park with community leads Ioana and Karine. Meet at the main gate. No sign-up needed, just show up.",
+    image: "/events/covers/winter-snowflake.jpg",
     host: { name: "Ioana and Karine", style: "hosted", title: "community leads" },
   },
 ];
