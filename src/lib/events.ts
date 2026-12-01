@@ -261,6 +261,18 @@ export const events: EventItem[] = [
     image: "/events/covers/oslo-street-food.jpg",
     host: { name: "Leena", role: "Community lead, moved here from California" },
   },
+  {
+    slug: "vigeland-park-walk-2026-12-12",
+    title: "Vigeland Park walk with Ioana & Karine",
+    date: "2026-12-12",
+    start: "10:00",
+    where: "Vigeland Park, main gate",
+    price: "Free",
+    blurb:
+      "A walk through Vigeland Park with community leads Ioana and Karine. Meet at the main gate. No sign-up needed, just show up.",
+    image: "/events/covers/winter-snowflake.jpg",
+    host: { name: "Ioana and Karine", style: "hosted", title: "community leads" },
+  },
 ];
 
 export function sortedEvents(list: EventItem[] = events) {
