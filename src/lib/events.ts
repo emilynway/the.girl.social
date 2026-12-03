@@ -192,20 +192,6 @@ export const events: EventItem[] = [
     host: { name: "Julie", style: "hosted", title: "community lead" },
   },
   {
-    slug: "watercolor-paint-and-sip-2026-12-04",
-    title: "Watercolour Paint & Sip with Dee Harlow Art",
-    date: "2026-12-04",
-    start: "16:30",
-    end: "19:00",
-    where: "Åpent Bakeri Lille Tøyen",
-    price: "295 kr for OGS members (395 kr regular)",
-    blurb:
-      "A cosy watercolour paint-and-sip with Dee Harlow Art. No experience needed and all materials are included. Spots are limited.",
-    href: "https://www.ihobby.no/nb/aktiviteter/watercolor-paint-sip-fridays",
-    image: "/events/covers/watercolor-workshop.jpg",
-    host: { name: "Dee", role: "Watercolour artist at Dee Harlow Art" },
-  },
-  {
     slug: "julebrus-taste-off-2026-12-10",
     title: "Julebrus Taste-Off with Leena",
     date: "2026-12-10",
