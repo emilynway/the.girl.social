@@ -184,7 +184,7 @@ export const events: EventItem[] = [
     slug: "akerselva-walk-2026-12-05",
     title: "River walk to Mathallen with Julie",
     date: "2026-12-05",
-    start: "11:00",
+    start: "10:00",
     where: "Nydalen T-bane",
     price: "Free",
     blurb:
