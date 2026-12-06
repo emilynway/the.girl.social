@@ -204,6 +204,19 @@ export const events: EventItem[] = [
     host: { name: "Uliana", style: "hosted" },
   },
   {
+    slug: "wreath-decorating-2026-12-09",
+    title: "Christmas wreath decorating at RE:FORM",
+    date: "2026-12-09",
+    start: "19:00",
+    end: "21:00",
+    where: "RE:FORM Pilates Studio",
+    price: "OGS members get 100 kr off",
+    blurb:
+      "A cozy evening of holiday creativity. Decorate your own wreath with fresh evergreen branches, ribbons, ornaments and festive details. All materials, tea and snacks are included. Limited spots.",
+    href: "https://app.fitssey.com/REFORMpilatesstudio/frontoffice/courses/B9A05844-49FD-4F64-A7CD-F13A6498EECF/overview",
+    kind: "event",
+  },
+  {
     slug: "julebrus-taste-off-2026-12-10",
     title: "Julebrus Taste-Off with Leena",
     date: "2026-12-10",
