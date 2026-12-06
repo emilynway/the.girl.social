@@ -193,14 +193,13 @@ export const events: EventItem[] = [
   },
   {
     slug: "vision-board-workshop-2026-12-09",
-    title: "Vision board workshop with Uliana",
+    title: "Vision board workshop with Uliana (full)",
     date: "2026-12-09",
     start: "18:30",
     where: "Location shared after sign-up",
     price: "100 kr",
     blurb:
-      "Set aside a few intentional hours to dream big and create your vision for 2027, guided by Uliana. Snacks and drinks provided. Bring your laptop or tablet. Only 6 spots, DM @uliana.mohyletska on Instagram to save yours.",
-    href: "https://www.instagram.com/oslogirlsocial/p/Dgmw7Vikeu3/",
+      "Set aside a few intentional hours to dream big and create your vision for 2027, guided by Uliana. Snacks and drinks provided. Bring your laptop or tablet. This one is fully booked, but keep an eye on our Instagram for the next one.",
     image: "/events/covers/vision-board.jpg",
     host: { name: "Uliana", style: "hosted" },
   },
