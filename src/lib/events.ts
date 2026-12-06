@@ -201,6 +201,7 @@ export const events: EventItem[] = [
     blurb:
       "Set aside a few intentional hours to dream big and create your vision for 2027, guided by Uliana. Snacks and drinks provided. Bring your laptop or tablet. Only 6 spots, DM @uliana.mohyletska on Instagram to save yours.",
     href: "https://www.instagram.com/uliana.mohyletska/",
+    image: "/events/covers/vision-board.jpg",
     host: { name: "Uliana", style: "hosted" },
   },
   {
