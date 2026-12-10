@@ -231,20 +231,6 @@ export const events: EventItem[] = [
     host: { name: "Leena", role: "Community lead, moved here from California" },
   },
   {
-    slug: "watercolor-christmas-cards-2026-12-12",
-    title: "Watercolour Christmas cards & gift tags workshop",
-    date: "2026-12-12",
-    start: "11:00",
-    end: "13:00",
-    where: "Kreatima Studio, Bogstadveien 1",
-    price: "295 kr for OGS members (395 kr regular)",
-    blurb:
-      "Paint your own Christmas cards and gift tags with Dee Harlow Art. No experience needed and all materials are included. Spots are limited.",
-    href: "https://www.ihobby.no/nb/aktiviteter/watercolor-christmas-cards-gift-tags-workshop",
-    image: "/events/covers/watercolor-workshop.jpg",
-    host: { name: "Dee", style: "hosted", title: "watercolour artist" },
-  },
-  {
     slug: "holiday-treat-swap-2026-12-14",
     title: "Your favourite holiday treat swap with Leena",
     date: "2026-12-14",
