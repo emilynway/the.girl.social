@@ -13,6 +13,8 @@ export type EventItem = {
   blurb: string;
   /** Event page on this site, or an external ticket link. Leave out if there is no page. */
   href?: string;
+  /** Text for the card's link, e.g. "Join the WhatsApp group". Defaults to "Sign up". */
+  linkLabel?: string;
   /** "walk" or "event". Leave out and it is worked out from the title (anything with "walk" in it is a walk). */
   kind?: "walk" | "event";
   /** Show the whole description on the card instead of cutting it off after two lines. */
@@ -268,7 +270,9 @@ export const events: EventItem[] = [
     where: "Vigeland Park, main gate",
     price: "Free",
     blurb:
-      "A walk through Vigeland Park with community leads Ioana and Karine. Meet at the main gate. No sign-up needed.",
+      "A walk through Vigeland Park with community leads Ioana and Karine. Meet at the main gate. No sign-up needed, but join the walk's WhatsApp group for updates on the day.",
+    href: "https://chat.whatsapp.com/LSh0uURqDMdEJn9IjoY3q9",
+    linkLabel: "Join the WhatsApp group",
     image: "/events/covers/winter-snowflake.jpg",
     host: { name: "Ioana and Karine", style: "hosted", title: "community leads" },
   },

@@ -236,7 +236,7 @@ export default function EventsExplorer({
                             href={e.href}
                             className="inline-flex items-center gap-1 text-sm text-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                           >
-                            <SignUpCue />
+                            <SignUpCue label={e.linkLabel} />
                             <span
                               aria-hidden
                               className="transition-transform duration-200 group-hover:translate-x-0.5"

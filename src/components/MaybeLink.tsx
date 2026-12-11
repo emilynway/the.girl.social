@@ -51,12 +51,18 @@ export default function MaybeLink({
 }
 
 /** Underlined "Sign up" cue shown on upcoming events that have a link. */
-export function SignUpCue({ className = "" }: { className?: string }) {
+export function SignUpCue({
+  className = "",
+  label = "Sign up",
+}: {
+  className?: string;
+  label?: string;
+}) {
   return (
     <span
       className={`font-medium underline decoration-1 underline-offset-4 ${className}`}
     >
-      Sign up
+      {label}
     </span>
   );
 }
