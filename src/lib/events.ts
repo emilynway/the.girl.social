@@ -15,6 +15,8 @@ export type EventItem = {
   href?: string;
   /** "walk" or "event". Leave out and it is worked out from the title (anything with "walk" in it is a walk). */
   kind?: "walk" | "event";
+  /** Show the whole description on the card instead of cutting it off after two lines. */
+  fullText?: boolean;
   /** Cover photo for the card, e.g. "/events/covers/my-event.jpg". Leave out to use the default community photo. */
   image?: string;
   /**
@@ -278,9 +280,9 @@ export const events: EventItem[] = [
     where: "Nakeisha's home (shared by DM)",
     price: "Free, potluck",
     blurb:
-      "A cozy Christmas Eve for anyone who'd like company: good food, knitting or any craft you enjoy, gingerbread decorating and relaxing with new friends. Whether you celebrate or not, you're welcome. Bring a dish to share. DM Nakeisha on WhatsApp or Instagram (@threepagesin) to join.",
-    href: "https://www.instagram.com/threepagesin/",
+      "A cozy Christmas Eve for anyone who'd like company: good food, knitting or any craft you enjoy, gingerbread decorating and relaxing with new friends. Whether you celebrate or not, you're welcome. Bring a dish to share. DM Nakeisha on Instagram (@threepagesin) to join.",
     kind: "event",
+    fullText: true,
     host: {
       name: "Nakeisha",
       role: "Library science student, co-host of yap & craft",

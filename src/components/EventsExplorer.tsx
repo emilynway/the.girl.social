@@ -104,7 +104,7 @@ function HostLine({ host }: { host: Host }) {
             <span className="font-medium">{host.name}</span> can&apos;t wait to welcome you{" "}
             <span aria-hidden>❣️</span>
           </span>
-          {host.role && <span className="block truncate text-xs text-muted">{host.role}</span>}
+          {host.role && <span className="block text-xs text-muted">{host.role}</span>}
         </span>
       )}
     </div>
@@ -223,7 +223,7 @@ export default function EventsExplorer({
 
                           {e.host && <HostLine host={e.host} />}
 
-                          <p className="mt-2 line-clamp-2 text-sm text-muted">{e.blurb}</p>
+                          <p className={`mt-2 text-sm text-muted ${e.fullText ? "" : "line-clamp-2"}`}>{e.blurb}</p>
                           <p className="mt-2 text-xs text-muted">
                             {e.price ? `${e.where} · ${e.price}` : e.where}
                           </p>
