@@ -276,7 +276,7 @@ export const events: EventItem[] = [
     slug: "craftmas-friendsmas-2026-12-24",
     title: "Craftmas / Friendsmas on Christmas Eve",
     date: "2026-12-24",
-    start: "Evening",
+    start: "18:00",
     where: "Nakeisha's home (shared by DM)",
     price: "Free, potluck",
     blurb:
