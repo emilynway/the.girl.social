@@ -270,6 +270,22 @@ export const events: EventItem[] = [
     image: "/events/covers/winter-snowflake.jpg",
     host: { name: "Ioana and Karine", style: "hosted", title: "community leads" },
   },
+  {
+    slug: "craftmas-friendsmas-2026-12-24",
+    title: "Craftmas / Friendsmas on Christmas Eve",
+    date: "2026-12-24",
+    start: "Evening",
+    where: "Nakeisha's home (shared by DM)",
+    price: "Free, potluck",
+    blurb:
+      "A cozy Christmas Eve for anyone who'd like company: good food, knitting or any craft you enjoy, gingerbread decorating and relaxing with new friends. Whether you celebrate or not, you're welcome. Bring a dish to share. DM Nakeisha on WhatsApp or Instagram (@threepagesin) to join.",
+    href: "https://www.instagram.com/threepagesin/",
+    kind: "event",
+    host: {
+      name: "Nakeisha",
+      role: "Library science student, co-host of yap & craft",
+    },
+  },
 ];
 
 export function sortedEvents(list: EventItem[] = events) {
