@@ -283,6 +283,7 @@ export const events: EventItem[] = [
       "A cozy Christmas Eve for anyone who'd like company: good food, knitting or any craft you enjoy, gingerbread decorating and relaxing with new friends. Whether you celebrate or not, you're welcome. Bring a dish to share. DM Nakeisha on Instagram (@threepagesin) to join.",
     kind: "event",
     fullText: true,
+    image: "/events/covers/craftmas-ornaments.jpg",
     host: {
       name: "Nakeisha",
       role: "Library science student, co-host of yap & craft",
