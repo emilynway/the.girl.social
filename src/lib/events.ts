@@ -255,11 +255,13 @@ export const events: EventItem[] = [
     start: "16:00",
     end: "18:00",
     where: "Hobo Hotel, The Tower (next to the bar)",
+    price: "75 kr to reserve, non-refundable",
     blurb:
-      "Start the year with intention. We'll share writing prompts to reflect on, then talk and share in between. Bring a notebook, laptop or phone to write your answers. Space for 15.",
+      "Start the year with intention. We'll share writing prompts to reflect on, then talk and share in between. Bring a notebook, laptop or phone to write your answers. Only 15 spots.",
+    href: "https://luma.com/pdx5p8er",
     kind: "event",
     fullText: true,
-    host: { name: "Emily and Leena", style: "hosted" },
+    host: { name: "Leena and Karine", style: "hosted", title: "community leads" },
   },
   {
     slug: "oslo-street-food-dinner-2027-01-11",
