@@ -249,6 +249,19 @@ export const events: EventItem[] = [
     host: { name: "Leena", style: "hosted", title: "community lead" },
   },
   {
+    slug: "new-year-intention-setting-2027-01-03",
+    title: "New Year Intention Setting",
+    date: "2027-01-03",
+    start: "16:00",
+    end: "18:00",
+    where: "Hobo Hotel, The Tower (next to the bar)",
+    blurb:
+      "Start the year with intention. We'll share writing prompts to reflect on, then talk and share in between. Bring a notebook, laptop or phone to write your answers. Space for 15.",
+    kind: "event",
+    fullText: true,
+    host: { name: "Emily and Leena", style: "hosted" },
+  },
+  {
     slug: "oslo-street-food-dinner-2027-01-11",
     title: "Oslo Street Food dinner meetup",
     date: "2027-01-11",
