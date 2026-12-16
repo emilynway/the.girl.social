@@ -255,7 +255,7 @@ export const events: EventItem[] = [
     start: "16:00",
     end: "18:00",
     where: "Hobo Hotel, The Tower (next to the bar)",
-    price: "75 kr to reserve, non-refundable",
+    price: "100 kr to reserve, non-refundable",
     blurb:
       "Start the year with intention. We'll share writing prompts to reflect on, then talk and share in between. Bring a notebook, laptop or phone to write your answers. Only 15 spots.",
     href: "https://luma.com/pdx5p8er",
