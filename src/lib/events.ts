@@ -259,6 +259,7 @@ export const events: EventItem[] = [
     blurb:
       "Start the year with intention. We'll share writing prompts to reflect on, then talk and share in between. Bring a notebook, laptop or phone to write your answers. Only 15 spots.",
     href: "https://luma.com/pdx5p8er",
+    image: "https://images.lumacdn.com/gallery-images/tu/5fcec00a-6443-4762-8851-e50560ae904b.png",
     kind: "event",
     fullText: true,
     host: { name: "Leena and Karine", style: "hosted", title: "community leads" },

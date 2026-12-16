@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  images: {
+    // Event cover photos hosted on Luma
+    remotePatterns: [new URL("https://images.lumacdn.com/**")],
+  },
   async redirects() {
     return [
       // Short link for the Instagram bio
