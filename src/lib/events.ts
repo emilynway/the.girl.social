@@ -154,7 +154,7 @@ export const events: EventItem[] = [
     where: "Sognsvann T-bane",
     price: "Free",
     blurb:
-      "A loop around Sognsvann led by community lead Emma, meeting at Sognsvann T-bane station (line 5). Dress warm and wear good shoes, the path can be icy.",
+      "A loop around Sognsvann led by Emma, meeting at Sognsvann T-bane station (line 5). Dress warm and wear good shoes, the path can be icy.",
   },
   {
     slug: "book-club-2026-11-22",
