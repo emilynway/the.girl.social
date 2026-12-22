@@ -88,12 +88,12 @@ export default function AboutPage() {
 
       <section className="mx-auto grid max-w-5xl gap-10 px-6 py-16 sm:py-20 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] md:gap-16">
         <Image
-          src="/about/emily.webp"
-          alt="Emily, founder of Oslo Girl Social, smiling in the sun"
-          width={600}
-          height={600}
+          src="/about/emily-portrait.webp"
+          alt="Emily, founder of Oslo Girl Social, resting her chin on her hand and smiling"
+          width={1000}
+          height={1000}
           sizes="(max-width: 768px) 100vw, 320px"
-          className="aspect-square w-full max-w-xs rounded-xl object-cover md:max-w-none"
+          className="aspect-square w-full max-w-xs rounded-full object-cover md:max-w-none"
         />
         <div className="max-w-xl">
           <h2 className="font-serif text-3xl font-normal tracking-[-0.015em]">
