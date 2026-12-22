@@ -40,6 +40,24 @@ const leads = [
   { name: "Julie", text: "Leads the river walk that ends with coffee at Mathallen." },
 ];
 
+const moments = [
+  {
+    src: "/community/park-picnic.webp",
+    alt: "Members sitting on blankets in the park, chatting over a picnic with umbrellas beside them",
+    caption: "Picnics, whatever the forecast",
+  },
+  {
+    src: "/community/sunny-walk.webp",
+    alt: "Members smiling with coffees on a sunny walk, with a French bulldog in front",
+    caption: "Sunday walks, dogs welcome",
+  },
+  {
+    src: "/community/snow-walk.webp",
+    alt: "Members wrapped up in scarves and hats on a snowy path",
+    caption: "And yes, in the snow too",
+  },
+];
+
 const linkClasses =
   "text-foreground underline decoration-border underline-offset-4 hover:text-accent";
 
@@ -57,13 +75,13 @@ export default function AboutPage() {
           and making friends along the way.
         </p>
         <Image
-          src="/about/community.webp"
-          alt="A big group of Oslo Girl Social members together on the grass in an autumn park"
-          width={870}
-          height={572}
+          src="/about/hakone-coffee.webp"
+          alt="Oslo Girl Social members laughing together with coffees outside Hakone Coffee, with a spaniel sitting in front"
+          width={2000}
+          height={1241}
           sizes="(max-width: 1024px) 100vw, 976px"
           preload
-          className="mt-10 aspect-[4/3] w-full rounded-xl object-cover sm:aspect-[16/9]"
+          className="mt-10 h-auto w-full rounded-xl"
         />
 
         <div className="mt-10 border-b border-border pb-10">
@@ -125,6 +143,28 @@ export default function AboutPage() {
             See you there. Emily ❣️
           </p>
         </div>
+      </section>
+
+      <section
+        aria-label="Photos from our meetups"
+        className="mx-auto max-w-5xl px-6 pb-16 sm:pb-20"
+      >
+        {/* Phones swipe sideways, wider screens show all three. */}
+        <ul className="-mx-6 flex snap-x scroll-px-6 gap-4 overflow-x-auto px-6 sm:mx-0 sm:grid sm:grid-cols-3 sm:gap-6 sm:overflow-visible sm:px-0">
+          {moments.map((photo) => (
+            <li key={photo.src} className="w-[75%] shrink-0 snap-start sm:w-auto">
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                width={1200}
+                height={1200}
+                sizes="(max-width: 640px) 75vw, 310px"
+                className="aspect-square w-full rounded-xl object-cover"
+              />
+              <p className="mt-3 text-sm text-muted">{photo.caption}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="border-y border-border bg-card">
