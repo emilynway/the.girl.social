@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import PartnerForm from "@/components/PartnerForm";
+import PartnerOptions from "@/components/PartnerOptions";
 
 export const metadata: Metadata = {
   title: "Partners | The Girl Social",
+  description:
+    "Sponsor an event, offer your products or host us at your place, and meet the women of Oslo Girl Social.",
 };
 
 // Businesses we have already worked with. Swap a name for a logo once a partner sends one.
@@ -36,53 +38,32 @@ export default function PartnersPage() {
         Partner with The Girl Social
       </h1>
       <p className="mt-4 max-w-2xl text-muted">
-        We collaborate with local businesses to bring our members exclusive
-        experiences, discounts, and events. If you run a café, studio, shop,
-        or service in Oslo and want to reach an engaged local community,
-        we&apos;d love to hear from you.
+        We bring women in Oslo together for walks, workshops and evenings
+        out, and we love doing it with local businesses. There are three
+        ways to join in. Pick the one that suits you, or mix them.
       </p>
 
-      <div className="mt-12 flex flex-col gap-10 border-y border-border py-10">
-        {partnerGroups.map((group) => (
-          <div key={group.title}>
-            <h2 className="text-xs font-medium uppercase tracking-[0.14em] text-muted">
-              {group.title}
-            </h2>
-            <ul className="mt-4 flex flex-wrap items-baseline gap-x-10 gap-y-3">
-              {group.names.map((name) => (
-                <li
-                  key={name}
-                  className="font-serif text-xl tracking-[-0.01em] text-foreground/70 sm:text-2xl"
-                >
-                  {name}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-
-      <div className="mt-10 grid gap-10 sm:grid-cols-2">
-        <div>
-          <h2 className="text-xs font-medium uppercase tracking-[0.14em] text-muted">
-            What partnership can look like
-          </h2>
-          <ul className="mt-4 flex flex-col gap-3 text-sm text-muted">
-            <li>• Featured discounts for our members</li>
-            <li>• Co-hosted events at your venue</li>
-            <li>• Shoutouts in our newsletter and social channels</li>
-            <li>• A listing in our member partner directory</li>
-          </ul>
+      <PartnerOptions>
+        <div className="mt-16 flex flex-col gap-10 border-y border-border py-10">
+          {partnerGroups.map((group) => (
+            <div key={group.title}>
+              <h2 className="text-xs font-medium uppercase tracking-[0.14em] text-muted">
+                {group.title}
+              </h2>
+              <ul className="mt-4 flex flex-wrap items-baseline gap-x-10 gap-y-3">
+                {group.names.map((name) => (
+                  <li
+                    key={name}
+                    className="font-serif text-xl tracking-[-0.01em] text-foreground/70 sm:text-2xl"
+                  >
+                    {name}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
-        <div>
-          <h2 className="text-xs font-medium uppercase tracking-[0.14em] text-muted">
-            Tell us about your business
-          </h2>
-          <div className="mt-4">
-            <PartnerForm />
-          </div>
-        </div>
-      </div>
+      </PartnerOptions>
     </div>
   );
 }
