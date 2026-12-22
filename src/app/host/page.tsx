@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 const ideas = [
   {
     title: "A walk",
-    text: "Pick a route and a meeting point. Karine, Ioana, Emma and Julie have led walks along Akerselva, around Sognsvann and through Vigeland Park.",
+    text: "Pick a route and a meeting point. Karine, Ioana and Julie have led walks along Akerselva and through Vigeland Park.",
   },
   {
     title: "A casual meetup",

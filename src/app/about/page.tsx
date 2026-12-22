@@ -37,7 +37,6 @@ const leads = [
   { name: "Leena", text: "Moved here from California. Hosts dinners, tastings and treat swaps." },
   { name: "Karine", text: "Leads walks along Akerselva and through Vigeland Park with Ioana." },
   { name: "Ioana", text: "Leads walks along Akerselva and through Vigeland Park with Karine." },
-  { name: "Emma", text: "Leads the loop around Sognsvann." },
   { name: "Julie", text: "Leads the river walk that ends with coffee at Mathallen." },
 ];
 
