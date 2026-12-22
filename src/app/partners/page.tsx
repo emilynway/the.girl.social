@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import PartnerOptions from "@/components/PartnerOptions";
 
 export const metadata: Metadata = {
@@ -62,6 +63,14 @@ export default function PartnersPage() {
               </ul>
             </div>
           ))}
+          <Image
+            src="/community/java-meetup.webp"
+            alt="Oslo Girl Social members gathered in the sun outside Java in Oslo"
+            width={1500}
+            height={1000}
+            sizes="(max-width: 1024px) 100vw, 976px"
+            className="h-auto w-full rounded-xl"
+          />
         </div>
       </PartnerOptions>
     </div>
