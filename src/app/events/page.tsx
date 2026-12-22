@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import EventsExplorer from "@/components/EventsExplorer";
 import MaybeLink from "@/components/MaybeLink";
 import { events, sortedEvents, todayInOslo } from "@/lib/events";
@@ -42,22 +43,13 @@ export default function EventsPage() {
         and be willing to say hello.
       </p>
       <p className="mt-3 max-w-2xl text-sm text-muted">
-        Have an idea for an event you&apos;d like to host? Email{" "}
-        <a
-          href="mailto:emily@thegirlsocial.com"
-          className="underline decoration-border underline-offset-4 hover:text-accent"
+        Have an idea for an event?{" "}
+        <Link
+          href="/host"
+          className="text-foreground underline decoration-border underline-offset-4 hover:text-accent"
         >
-          emily@thegirlsocial.com
-        </a>{" "}
-        or reach out via{" "}
-        <a
-          href="https://www.instagram.com/oslogirlsocial/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline decoration-border underline-offset-4 hover:text-accent"
-        >
-          Instagram
-        </a>
+          Host it with us
+        </Link>
         .
       </p>
 
