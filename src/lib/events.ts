@@ -285,7 +285,7 @@ export const events: EventItem[] = [
     start: "17:00",
     end: "19:00",
     where: "Happis, Rostockgata 77, Bjørvika",
-    price: "Free to join, pay for your own food and drinks",
+    price: "100 kr, non-refundable",
     blurb:
       "Bring your knitting and spend a cosy January evening with the girls at Happis. Come solo or bring a friend. 30 spots.",
     href: "https://luma.com/e09o4fbz",
