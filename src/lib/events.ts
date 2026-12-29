@@ -250,15 +250,16 @@ export const events: EventItem[] = [
   },
   {
     slug: "new-year-intention-setting-2027-01-03",
-    title: "New Year Intention Setting",
+    title: "New Year Intention Setting (full)",
     date: "2027-01-03",
     start: "16:00",
     end: "18:00",
     where: "Hobo Hotel, The Tower (next to the bar)",
     price: "100 kr to reserve, non-refundable",
     blurb:
-      "Start the year with intention. We'll share writing prompts to reflect on, then talk and share in between. Bring a notebook, laptop or phone to write your answers. Only 15 spots.",
+      "Start the year with intention. We'll share writing prompts to reflect on, then talk and share in between. Bring a notebook, laptop or phone to write your answers. All 15 spots are taken, but the waitlist is open.",
     href: "https://luma.com/pdx5p8er",
+    linkLabel: "Join the waitlist",
     image: "https://images.lumacdn.com/gallery-images/tu/5fcec00a-6443-4762-8851-e50560ae904b.png",
     kind: "event",
     fullText: true,
@@ -280,7 +281,7 @@ export const events: EventItem[] = [
   },
   {
     slug: "knitting-meetup-2027-01-14",
-    title: "Knitting meetup at Happis",
+    title: "Knitting meetup with Leena",
     date: "2027-01-14",
     start: "17:00",
     end: "19:00",
@@ -291,6 +292,7 @@ export const events: EventItem[] = [
     href: "https://luma.com/e09o4fbz",
     image: "https://images.lumacdn.com/gallery-images/6q/0e32007a-3303-4784-9d2e-08eaac161b1f.png",
     kind: "event",
+    host: { name: "Leena", style: "hosted", title: "community lead" },
   },
   {
     slug: "vigeland-park-walk-2026-12-12",
