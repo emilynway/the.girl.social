@@ -279,6 +279,20 @@ export const events: EventItem[] = [
     host: { name: "Leena", role: "Community lead, moved here from California" },
   },
   {
+    slug: "knitting-meetup-2027-01-14",
+    title: "Knitting meetup at Happis",
+    date: "2027-01-14",
+    start: "17:00",
+    end: "19:00",
+    where: "Happis, Rostockgata 77, Bjørvika",
+    price: "Free to join, pay for your own food and drinks",
+    blurb:
+      "Bring your knitting and spend a cosy January evening with the girls at Happis. Come solo or bring a friend. 30 spots.",
+    href: "https://luma.com/e09o4fbz",
+    image: "https://images.lumacdn.com/gallery-images/6q/0e32007a-3303-4784-9d2e-08eaac161b1f.png",
+    kind: "event",
+  },
+  {
     slug: "vigeland-park-walk-2026-12-12",
     title: "Vigeland Park walk with Ioana & Karine",
     date: "2026-12-12",
